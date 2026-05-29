@@ -5,13 +5,31 @@
  * port number which is basically just a subdirectory within the IP address.
  * 
  * So, the IP address is the address of the device, and the port is a location within the device
- * 
  */
 
 const express = require("express");
 const port = 8383;
 
 const app = express();
+
+/** We need to configure our application to handle different HTTP Methods and routes
+ *  HTTP Methods are like:
+ * - GET -> Used to retrieve data
+ * - POST -> Used to create data
+ * - PUT -> Used to update data
+ * - DELETE -> Used to delete data
+ */
+
+/**
+ * The method informs the nature of request and the route is a further subdirectory within our server,
+ * (basically, we direct the request to the body of code to respond appropriately, and these locations
+ * or routes are called endpoints)
+ */
+app.get("/", (req, res) => {
+    console.log("method", req.method);
+
+    res.sendStatus(500);
+});
 
 /**
  * The address of this server connected to the network is:
