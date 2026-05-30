@@ -21,15 +21,20 @@ const app = express();
  */
 
 /**
+ * ENDPOINT -> HTTP Method + Route (or Path)
  * The method informs the nature of request and the route is a further subdirectory within our server,
- * (basically, we direct the request to the body of code to respond appropriately, and these locations
- * or routes are called endpoints)
+ * (basically, we direct the request to the body of code to respond appropriately
  */
 app.get("/", (req, res) => {
     console.log("method", req.method);
 
-    res.sendStatus(500);
+    res.sendStatus(200);
 });
+
+app.get("/dashboard", (req, res) => {
+    console.log("Yay now I hit the /dashboard route");
+    res.status(200).send("hey");
+})
 
 /**
  * The address of this server connected to the network is:
