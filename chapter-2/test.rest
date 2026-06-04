@@ -1,19 +1,19 @@
 ### TEST GET / WEBSITE
 GET http://localhost:8383
 
-
 ### TEST GET /dashboard WEBSITE
 GET http://127.0.0.1:8383/dashboard
 
-
 ### GET DATA ENDPOINT
 GET http://localhost:8383/api/data
-
 
 ### POST DATA ENDPOINT (ADDING A NEW USER)
 POST http://localhost:8383/api/data
 Content-Type: application/json
 
 {
-    "name": "Jony Docs"
+    "name": "Jane"
 }
+
+### DELETE DATA ENDPOINT
+DELETE  http://localhost:8383/api/data

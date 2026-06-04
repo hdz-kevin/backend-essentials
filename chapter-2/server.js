@@ -43,12 +43,22 @@ app.get('/', (req, res) => {
         <body style="background-color: #232534; color: #CED1E3">
           <h1>Data:</h1>
           <p>${JSON.stringify(data, null, 2)}</p> 
+          <a href="/dashboard" style="color: #CED1E3">Dashboard</a>
+
+          <script>
+            console.log('The server say "Hey There"')
+          </script>
         </body>
     `)
 })
 
 app.get('/dashboard', (req, res) => {
-  res.status(202).send('<h1>Dashboard</h1>')
+  res.status(200).send(`
+        <body style="background-color: #232534; color: #CED1E3">
+          <h1>Dashboard</h1>
+          <a href="/" style="color: #CED1E3">Home</a>
+        </body>
+    `)
 })
 
 /**
@@ -81,6 +91,11 @@ app.post('/api/data', (req, res) => {
   console.log(data)
 
   res.status(201).json(data)
+})
+
+app.delete('/api/data', (req, res) => {
+  data.pop()
+  res.status(204).send('Last user deleted successfully!')
 })
 
 /**
